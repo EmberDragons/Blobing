@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d4m0y0t8te6l4" path="res://gameObject/blob type/fluffy.tscn" id="8_0w6e5"]
 [ext_resource type="Texture2D" uid="uid://di4a5bjca1j00" path="res://art/slimes/fire.png" id="9_o2jkc"]
 [ext_resource type="PackedScene" uid="uid://bkbwhawm0cdv2" path="res://gameObject/blob type/fire.tscn" id="10_2qbci"]
+[ext_resource type="Texture2D" uid="uid://dujksqdbwspx3" path="res://art/ui/special-icon.png" id="11_cgan1"]
 [ext_resource type="Texture2D" uid="uid://yuh2cu2di50r" path="res://art/slimes/triple.png" id="11_ow1yt"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c7tqi"]
@@ -319,6 +320,10 @@ custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_cbfhl")
 
+[node name="SpecialLogo" type="Sprite2D" parent="HBoxContainer/3" unique_id=1236173942]
+position = Vector2(288.1818, 14.090881)
+texture = ExtResource("11_cgan1")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer/3" unique_id=85785850]
 libraries/ = SubResource("AnimationLibrary_o6xl0")
 
@@ -370,6 +375,10 @@ label_settings = SubResource("LabelSettings_jkv2x")
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_cbfhl")
+
+[node name="SpecialLogo" type="Sprite2D" parent="HBoxContainer/4" unique_id=1188670479]
+position = Vector2(288.18176, 14.090881)
+texture = ExtResource("11_cgan1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer/4" unique_id=407229412]
 libraries/ = SubResource("AnimationLibrary_o6xl0")

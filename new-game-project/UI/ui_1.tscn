@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://lg4ihcxi1qby" path="res://art/slimes/gravity.png" id="9_gd80e"]
 [ext_resource type="PackedScene" uid="uid://bp4t7li86usdm" path="res://gameObject/blob type/gravity.tscn" id="10_ll5fy"]
 [ext_resource type="Texture2D" uid="uid://yuh2cu2di50r" path="res://art/slimes/triple.png" id="11_wo70n"]
+[ext_resource type="Texture2D" uid="uid://dujksqdbwspx3" path="res://art/ui/special-icon.png" id="12_jme7r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c7tqi"]
 
@@ -370,6 +371,10 @@ label_settings = SubResource("LabelSettings_jkv2x")
 custom_minimum_size = Vector2(300, 20)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_cbfhl")
+
+[node name="SpecialLogo" type="Sprite2D" parent="HBoxContainer/4" unique_id=843087293]
+position = Vector2(288.18176, 14.090881)
+texture = ExtResource("12_jme7r")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer/4" unique_id=407229412]
 libraries/ = SubResource("AnimationLibrary_o6xl0")

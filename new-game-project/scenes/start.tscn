@@ -22,5 +22,5 @@ script = ExtResource("3_bodal")
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1876357291]
 stream = ExtResource("4_kdmts")
-volume_db = -4.0
+volume_db = -20.0
 autoplay = true
