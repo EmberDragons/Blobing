@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbnneuh4mduv3"
-path="res://.godot/imported/IMG_6917.png-e0bd2b2d50bb3800ad31cec02bef77fe.ctex"
+uid="uid://dm0sp6ylg5qb"
+path="res://.godot/imported/3.png-8988fecd718595b89edf635460ce1cd4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/anim/summon/IMG_6917.png"
-dest_files=["res://.godot/imported/IMG_6917.png-e0bd2b2d50bb3800ad31cec02bef77fe.ctex"]
+source_file="res://art/anim/magician-summon/3.png"
+dest_files=["res://.godot/imported/3.png-8988fecd718595b89edf635460ce1cd4.ctex"]
 
 [params]
 

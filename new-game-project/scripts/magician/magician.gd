@@ -41,7 +41,5 @@ func summon(blob):
 	anim.play("summon")
 	Score.score += 1
 	
-	scale = Vector2(0.9,0.9)
 	await get_tree().create_timer(1.3).timeout
 	anim.play("idle")
-	scale = Vector2(1,1)
