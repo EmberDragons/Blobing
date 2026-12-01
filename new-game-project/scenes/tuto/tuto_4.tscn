@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dho06abip254h"]
+
+[ext_resource type="Script" uid="uid://dkfpyo8olkrp0" path="res://scripts/tuto.gd" id="1_jbcsm"]
+[ext_resource type="Texture2D" uid="uid://5v4sq37dqi8o" path="res://art/bg/IMG_6977.png" id="1_q1yfk"]
+[ext_resource type="Texture2D" uid="uid://bb7ll5i1qa6w0" path="res://art/bg/IMG_6976.png" id="2_7km4b"]
+[ext_resource type="Texture2D" uid="uid://dha6nta2bxt54" path="res://art/bg/IMG_6975.png" id="3_jbcsm"]
+[ext_resource type="Texture2D" uid="uid://xoggs04epxic" path="res://art/ui/tuto.png" id="4_1dfou"]
+[ext_resource type="FontFile" uid="uid://b0lct4a1cm3hn" path="res://fonts/MyCustomFont.ttf" id="5_q7vnq"]
+[ext_resource type="PackedScene" uid="uid://c6vj7t8ep4uhc" path="res://gameObject/magician.tscn" id="6_2rf2h"]
+[ext_resource type="Texture2D" uid="uid://cool61jyfr20q" path="res://art/ui/uis.png" id="7_o0gvf"]
+[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="8_7km4b"]
+
+[node name="Tuto1" type="Node2D" unique_id=391505900]
+position = Vector2(1369, 114)
+script = ExtResource("1_jbcsm")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1827783398]
+position = Vector2(-408.9997, 426)
+scale = Vector2(1.0000001, 1)
+texture = ExtResource("1_q1yfk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=990098548]
+position = Vector2(-408.99982, 426.00006)
+scale = Vector2(1.0000001, 1)
+texture = ExtResource("2_7km4b")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=330561486]
+position = Vector2(-408.9998, 426)
+scale = Vector2(1.0000002, 1)
+texture = ExtResource("3_jbcsm")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1952505057]
+position = Vector2(-409, 426)
+texture = ExtResource("4_1dfou")
+
+[node name="Label" type="Label" parent="." unique_id=292307888]
+offset_left = -1371.0
+offset_top = -93.99999
+offset_right = 548.0
+offset_bottom = 22.000008
+rotation = 0.002605988
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("5_q7vnq")
+theme_override_font_sizes/font_size = 48
+text = "YOU CAN FIND THIS MAGIC COMBINATION AT THE BOTTOM OF THE SCREEN"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="magician" parent="." unique_id=1446377657 instance=ExtResource("6_2rf2h")]
+position = Vector2(-788, 799)
+scale = Vector2(1.2, 1.2)
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=574222879]
+position = Vector2(-406.99997, 426)
+scale = Vector2(0.8150153, 0.8150152)
+texture = ExtResource("7_o0gvf")
+
+[node name="Label2" type="Label" parent="." unique_id=2138232564]
+offset_left = -1043.0
+offset_top = 957.0
+offset_right = -875.0
+offset_bottom = 1026.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("5_q7vnq")
+theme_override_font_sizes/font_size = 56
+text = "QWER"
+
+[node name="Label3" type="Label" parent="." unique_id=18113923]
+offset_left = -610.0
+offset_top = 957.0
+offset_right = -442.0
+offset_bottom = 1026.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("5_q7vnq")
+theme_override_font_sizes/font_size = 56
+text = "ASDF"
+
+[node name="Label4" type="Label" parent="." unique_id=381432613]
+offset_left = -194.0
+offset_top = 960.0
+offset_right = -26.0
+offset_bottom = 1029.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("5_q7vnq")
+theme_override_font_sizes/font_size = 56
+text = "ZXCV"
+
+[node name="Label5" type="Label" parent="." unique_id=469487679]
+offset_left = 226.0
+offset_top = 964.0
+offset_right = 394.0
+offset_bottom = 1033.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("5_q7vnq")
+theme_override_font_sizes/font_size = 56
+text = "AAAA"
+
+[node name="Label6" type="Label" parent="." unique_id=1733204596]
+offset_left = 123.0
+offset_top = 51.0
+offset_right = 546.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(0.8666667, 1, 0.96862745, 1)
+theme_override_fonts/font = ExtResource("5_q7vnq")
+theme_override_font_sizes/font_size = 32
+text = "PRESS SPACE TO CONTINUE
+PRESS S TO SKIP THE TUTO"
+horizontal_alignment = 1
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=2117099836]
+stream = ExtResource("8_7km4b")
+volume_db = -20.0
+autoplay = true

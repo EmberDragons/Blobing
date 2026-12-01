@@ -9,10 +9,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var c = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	if c:
-		get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+		get_tree().change_scene_to_file("res://scenes/tuto/tuto_1.tscn")
 		
 func _unhandled_input(event):
 	if event is InputEventKey:
 		if event.is_action_pressed("activate"):
-			get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+			get_tree().change_scene_to_file("res://scenes/tuto/tuto_1.tscn")
 	

@@ -7,7 +7,7 @@ extends StaticBody2D
 func _ready() -> void:
 	fires.emitting = true
 	cloud.emitting = true
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.9).timeout
 	queue_free()
 
 

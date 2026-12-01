@@ -52,7 +52,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 15.0
+"speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lfe4j"]
@@ -70,7 +70,7 @@ position = Vector2(0, 1.9999999)
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_kq4oe")
 autoplay = "default"
-frame_progress = 0.39190382
+frame_progress = 0.3325511
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=335829329]
 emitting = false

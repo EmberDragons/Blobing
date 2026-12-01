@@ -30,3 +30,14 @@ label_settings = SubResource("LabelSettings_70du4")
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("1_mwn6m")
+
+[node name="Label2" type="Label" parent="." unique_id=1798141313]
+offset_left = 665.0
+offset_top = 837.0
+offset_right = 1260.0
+offset_bottom = 872.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("2_p7m4f")
+theme_override_font_sizes/font_size = 32
+text = "PRESS SPACE TO GO TO THE NEXT LEVEL"
+horizontal_alignment = 1

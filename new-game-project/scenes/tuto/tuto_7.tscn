@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://brw31fm3w74tl"]
+
+[ext_resource type="Script" uid="uid://dkfpyo8olkrp0" path="res://scripts/tuto.gd" id="1_8jobu"]
+[ext_resource type="AudioStream" uid="uid://cx5cjp1pr2oqj" path="res://art/sound/blob.mp3" id="1_gyl0n"]
+[ext_resource type="Texture2D" uid="uid://5v4sq37dqi8o" path="res://art/bg/IMG_6977.png" id="2_8jobu"]
+[ext_resource type="Texture2D" uid="uid://bb7ll5i1qa6w0" path="res://art/bg/IMG_6976.png" id="3_n7l3j"]
+[ext_resource type="Texture2D" uid="uid://dha6nta2bxt54" path="res://art/bg/IMG_6975.png" id="4_o3ivq"]
+[ext_resource type="Texture2D" uid="uid://xoggs04epxic" path="res://art/ui/tuto.png" id="5_yh6b4"]
+[ext_resource type="FontFile" uid="uid://b0lct4a1cm3hn" path="res://fonts/MyCustomFont.ttf" id="6_umn5f"]
+[ext_resource type="PackedScene" uid="uid://c6vj7t8ep4uhc" path="res://gameObject/magician.tscn" id="7_5gbww"]
+[ext_resource type="Texture2D" uid="uid://cool61jyfr20q" path="res://art/ui/uis.png" id="8_d22s2"]
+[ext_resource type="Texture2D" uid="uid://cbb8t8ysgfycj" path="res://art/slimes/normal.png" id="9_cdh76"]
+[ext_resource type="Texture2D" uid="uid://dl7f13to7bkq7" path="res://art/slimes/fluffy.png" id="10_nboie"]
+[ext_resource type="Texture2D" uid="uid://lg4ihcxi1qby" path="res://art/slimes/gravity.png" id="11_g1v1x"]
+[ext_resource type="Texture2D" uid="uid://di4a5bjca1j00" path="res://art/slimes/fire.png" id="12_r2ban"]
+[ext_resource type="Texture2D" uid="uid://dujksqdbwspx3" path="res://art/ui/special-icon.png" id="13_ysi32"]
+[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="14_gyl0n"]
+
+[node name="scene" type="Node2D" unique_id=391505900]
+position = Vector2(1369, 114)
+script = ExtResource("1_8jobu")
+
+[node name="blob" type="AudioStreamPlayer" parent="." unique_id=563131738]
+stream = ExtResource("1_gyl0n")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1827783398]
+position = Vector2(-408.9997, 426)
+scale = Vector2(1.0000001, 1)
+texture = ExtResource("2_8jobu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=990098548]
+position = Vector2(-408.99982, 426.00006)
+scale = Vector2(1.0000001, 1)
+texture = ExtResource("3_n7l3j")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=330561486]
+position = Vector2(-408.9998, 426)
+scale = Vector2(1.0000002, 1)
+texture = ExtResource("4_o3ivq")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1952505057]
+position = Vector2(-409, 426)
+texture = ExtResource("5_yh6b4")
+
+[node name="Label" type="Label" parent="." unique_id=292307888]
+offset_left = -1369.0
+offset_top = -106.0
+offset_right = 550.0
+offset_bottom = 10.0
+rotation = 0.002605988
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("6_umn5f")
+theme_override_font_sizes/font_size = 48
+text = "WHEN YOU SUMMON A BLOB WITH AN ABILITY, YOU CAN ACTIVATE IT WITH SPACE"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="magician" parent="." unique_id=1446377657 instance=ExtResource("7_5gbww")]
+position = Vector2(-788, 799)
+scale = Vector2(1.2, 1.2)
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=574222879]
+position = Vector2(-406.99997, 426)
+scale = Vector2(0.8150153, 0.8150152)
+texture = ExtResource("8_d22s2")
+
+[node name="Label2" type="Label" parent="." unique_id=2138232564]
+offset_left = -1043.0
+offset_top = 957.0
+offset_right = -875.0
+offset_bottom = 1026.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("6_umn5f")
+theme_override_font_sizes/font_size = 56
+text = "QWER"
+
+[node name="Label3" type="Label" parent="." unique_id=18113923]
+offset_left = -610.0
+offset_top = 957.0
+offset_right = -442.0
+offset_bottom = 1026.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("6_umn5f")
+theme_override_font_sizes/font_size = 56
+text = "ASDF"
+
+[node name="Label4" type="Label" parent="." unique_id=381432613]
+offset_left = -194.0
+offset_top = 960.0
+offset_right = -26.0
+offset_bottom = 1029.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("6_umn5f")
+theme_override_font_sizes/font_size = 56
+text = "ZXCV"
+
+[node name="Label5" type="Label" parent="." unique_id=469487679]
+offset_left = 226.0
+offset_top = 964.0
+offset_right = 394.0
+offset_bottom = 1033.0
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_fonts/font = ExtResource("6_umn5f")
+theme_override_font_sizes/font_size = 56
+text = "AAAA"
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1311444776]
+position = Vector2(-1325, 1265)
+scale = Vector2(1.7731484, 1.7731484)
+texture = ExtResource("9_cdh76")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=1172549457]
+position = Vector2(-731.00006, 1269)
+scale = Vector2(1.7731484, 1.7731484)
+texture = ExtResource("10_nboie")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=756766609]
+position = Vector2(-540.00006, 837)
+scale = Vector2(1.7731484, 1.7731484)
+texture = ExtResource("11_g1v1x")
+
+[node name="Sprite2D8" type="Sprite2D" parent="." unique_id=998490034]
+position = Vector2(145, 845)
+scale = Vector2(1.7731484, 1.7731484)
+texture = ExtResource("12_r2ban")
+
+[node name="Sprite2D9" type="Sprite2D" parent="." unique_id=1270447554]
+position = Vector2(420, 953)
+texture = ExtResource("13_ysi32")
+
+[node name="Label6" type="Label" parent="." unique_id=357423109]
+offset_left = 123.0
+offset_top = 51.0
+offset_right = 546.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(0.8666667, 1, 0.96862745, 1)
+theme_override_fonts/font = ExtResource("6_umn5f")
+theme_override_font_sizes/font_size = 32
+text = "PRESS SPACE TO CONTINUE
+PRESS S TO SKIP THE TUTO"
+horizontal_alignment = 1
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=387395736]
+stream = ExtResource("14_gyl0n")
+volume_db = -20.0
+autoplay = true
