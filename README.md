@@ -1,6 +1,6 @@
 # Magic Blobbing
 
-A pong-inspired game where you have to use slimes to enter an enchanting forest.
+A pong-inspired game where you have to use blobs to enter an enchanting forest.
 
 ![Hero](new-game-project/art/bg/start-screen.png)
 
@@ -12,6 +12,7 @@ Enjoy !
 # Creation
 
 This game was made with Godot during the [Haven](https://haven.hackclub.com/) game jam on 14th and 15th of November 2026.
+Some things were also added for [Harvest](https://itch.io/jam/harvest) between the 16th of November and the 5th of December 2026.
 
 # Credits
 
