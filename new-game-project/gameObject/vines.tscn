@@ -109,12 +109,14 @@ _data = [Vector2(0.01179941, 0.99999994), 0.0, 0.0, 0, 0, Vector2(1, 0.15420556)
 point_count = 2
 
 [node name="vines" type="StaticBody2D" unique_id=1567880060 groups=["fireable"]]
+position = Vector2(114, -96)
 script = ExtResource("1_mx515")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=421822853]
 libraries/ = SubResource("AnimationLibrary_87qkh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=840683809]
+visible = false
 position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_kq4oe")
 
@@ -132,6 +134,7 @@ scale = Vector2(0.28, 0.28)
 texture = ExtResource("8_b3g17")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=241823040]
+visible = false
 position = Vector2(-3, 4)
 emitting = false
 amount = 15

@@ -1,26 +1,218 @@
 [gd_scene format=3 uid="uid://chykqfu21lyb3"]
 
 [ext_resource type="Texture2D" uid="uid://bn8broef81s12" path="res://art/bg/start-screen.png" id="1_jaeev"]
+[ext_resource type="Script" uid="uid://d3b8eq11b4uij" path="res://scripts/paralax_effect.gd" id="2_0auqf"]
 [ext_resource type="Texture2D" uid="uid://dv8doutxeycr1" path="res://art/start-button.png" id="2_u80x2"]
 [ext_resource type="Script" uid="uid://bd8chsonap17s" path="res://scripts/obj/start-button.gd" id="3_bodal"]
 [ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="4_kdmts"]
+[ext_resource type="Texture2D" uid="uid://7gmgkkfyi2l5" path="res://art/folliage/E4E146A2-9E05-4044-AD7D-7830EE25A690.png" id="6_4ge6i"]
+[ext_resource type="Texture2D" uid="uid://dha6nta2bxt54" path="res://art/bg/IMG_6975.png" id="6_y16t7"]
+[ext_resource type="Texture2D" uid="uid://b8eq3jutry0j6" path="res://art/slimes/trails/fluff.png" id="8_8itgj"]
 
-[node name="Start" type="Node2D" unique_id=863303600]
+[sub_resource type="Animation" id="Animation_8itgj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(938, 537)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tn317"]
+resource_name = "float"
+length = 1.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.35, 0.5, 0.6666667, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 0.9999988, 1, 1, 1),
+"update": 0,
+"values": [Vector2(938, 537), Vector2(938, 532), Vector2(938, 528), Vector2(938, 517), Vector2(938, 528), Vector2(938, 532), Vector2(938, 537)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m8nf6"]
+_data = {
+&"RESET": SubResource("Animation_8itgj"),
+&"float": SubResource("Animation_tn317")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8itgj"]
+atlas = ExtResource("6_4ge6i")
+region = Rect2(0, 0, 144, 196)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kq4oe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8itgj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Start" type="Node2D" unique_id=863303600 node_paths=PackedStringArray("l_obj")]
+script = ExtResource("2_0auqf")
+l_obj = [NodePath("bg"), NodePath("Img6976"), NodePath("Img6975"), NodePath("tentacles")]
+l_str = Array[int]([15, 25, 25, 20])
 
 [node name="bg" type="Sprite2D" parent="." unique_id=1566264554]
 position = Vector2(960, 600)
+scale = Vector2(1.05, 1.05)
 texture = ExtResource("1_jaeev")
 
 [node name="buttonSprite" type="Sprite2D" parent="." unique_id=455455189]
-position = Vector2(940, 522)
+position = Vector2(938, 537)
 texture = ExtResource("2_u80x2")
 
 [node name="Polygon2D" type="Polygon2D" parent="buttonSprite" unique_id=1433652136]
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(14, 179, 187, 198, 221, 219, 239, 251, 216, 297, 56, 322, -165, 313, -229, 269, -218, 223, -117, 184)
+polygon = PackedVector2Array(14, 179, 187, 198, 221, 219, 239, 251, 216, 297, 56, 322, -175, 308, -229, 269, -218, 223, -117, 184)
 script = ExtResource("3_bodal")
+
+[node name="Sprite2D" type="Sprite2D" parent="buttonSprite" unique_id=1355727641]
+position = Vector2(10, 19)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="buttonSprite" unique_id=1108842215]
+libraries/ = SubResource("AnimationLibrary_m8nf6")
+autoplay = &"float"
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1876357291]
 stream = ExtResource("4_kdmts")
 volume_db = -20.0
 autoplay = true
+
+[node name="tentacles" type="Node2D" parent="." unique_id=1690605118]
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="tentacles" unique_id=1318648319]
+position = Vector2(146.00003, 441)
+rotation = 1.2859548
+scale = Vector2(1.4129333, 1.6638407)
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+flip_v = true
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="tentacles" unique_id=1590533523]
+position = Vector2(1680.9999, 787.00006)
+rotation = 1.2859548
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="tentacles" unique_id=731691311]
+position = Vector2(1834.0001, 480.99994)
+rotation = 0.64297736
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="tentacles" unique_id=143817301]
+position = Vector2(1719, 667)
+rotation = 2.0227482
+scale = Vector2(0.55833715, 0.5323767)
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="tentacles" unique_id=577007579]
+position = Vector2(1822, 959.00006)
+rotation = 2.0227482
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="tentacles" unique_id=127064398]
+position = Vector2(434.00006, 1110.0001)
+rotation = 1.233828
+scale = Vector2(1.7833838, 2.302765)
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+flip_v = true
+
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="tentacles" unique_id=1338483132]
+position = Vector2(672.00006, 1179.0001)
+rotation = 1.233828
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+flip_v = true
+
+[node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="tentacles" unique_id=948707841]
+position = Vector2(65.000015, 748.00006)
+rotation = 2.2155285
+scale = Vector2(0.9999999, 0.9999999)
+sprite_frames = SubResource("SpriteFrames_kq4oe")
+flip_h = true
+flip_v = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1568621939]
+position = Vector2(945, -20)
+amount = 20
+texture = ExtResource("8_8itgj")
+lifetime = 2.0
+randomness = 0.03
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 16.755)
+gravity = Vector2(0, 600.89)
+orbit_velocity_min = -0.1
+orbit_velocity_max = 0.1
+scale_amount_max = 2.0
+color = Color(0.92, 0.92, 0.92, 1)
+
+[node name="Img6976" type="Sprite2D" parent="." unique_id=1254530994]
+modulate = Color(1.1916672, 1.1916672, 1.1916672, 1)
+position = Vector2(262, 746)
+rotation = 1.5645721
+scale = Vector2(0.57962686, 0.95510685)
+texture = ExtResource("6_y16t7")
+region_enabled = true
+region_rect = Rect2(277.94568, 475.69214, 1672.9796, 640.8054)
+
+[node name="ColorRect" type="ColorRect" parent="Img6976" unique_id=1136340933]
+offset_left = 822.9367
+offset_top = -456.5421
+offset_right = 1121.3707
+offset_bottom = -285.1991
+rotation = -5.648747
+color = Color(0.27450982, 0.13725491, 0.32941177, 1)
+
+[node name="Img6975" type="Sprite2D" parent="." unique_id=1533991860]
+modulate = Color(1.1291975, 1.1291975, 1.1291975, 1)
+position = Vector2(1597.9248, 803.9756)
+rotation = 1.5645721
+scale = Vector2(0.54105437, 0.9942739)
+texture = ExtResource("6_y16t7")
+region_enabled = true
+region_rect = Rect2(394.14746, -62.879486, 1563.5171, 754.8014)
+
+[node name="ColorRect" type="ColorRect" parent="Img6975" unique_id=715675758]
+offset_left = 681.4866
+offset_top = 273.47827
+offset_right = 979.9206
+offset_bottom = 425.8423
+rotation = -5.403539
+color = Color(0.27450982, 0.13725491, 0.32941177, 1)
