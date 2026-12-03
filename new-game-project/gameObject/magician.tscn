@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbw0cxe85gdi1" path="res://scripts/magician/magician.gd" id="1_j3blc"]
 [ext_resource type="Texture2D" uid="uid://ddd6l0t6u6j00" path="res://art/anim/idle/IMG_6899.png" id="1_sbc3m"]
+[ext_resource type="Shader" uid="uid://xiqvvj8dpvcu" path="res://shaders/let_me_cook.gdshader" id="2_eouxs"]
 [ext_resource type="Texture2D" uid="uid://76rtnn1orioq" path="res://art/anim/idle/IMG_6900.png" id="2_xfmko"]
 [ext_resource type="Texture2D" uid="uid://bmc4grb3ehdrq" path="res://art/anim/idle/IMG_6901.png" id="3_6frcu"]
 [ext_resource type="Texture2D" uid="uid://bl8ev4x4s2ecn" path="res://art/anim/idle/IMG_6902.png" id="4_evae3"]
@@ -18,6 +19,16 @@
 [ext_resource type="Texture2D" uid="uid://ciklegmt8nbm8" path="res://art/anim/magician-summon/7.png" id="16_xcl67"]
 [ext_resource type="Texture2D" uid="uid://5gbirkm3ypsx" path="res://art/anim/magician-summon/8.png" id="17_3tupy"]
 [ext_resource type="Texture2D" uid="uid://dxeo1u1um3tjy" path="res://art/anim/magician-summon/9.png" id="18_qs2id"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_va6c3"]
+shader = ExtResource("2_eouxs")
+shader_parameter/sway_strength = 12.00000057
+shader_parameter/sway_speed = 1.200000057
+shader_parameter/phase_scale = 0.015
+shader_parameter/wind_bias = 4.7499999933364734e-08
+shader_parameter/stiffness = 1.700000057
+shader_parameter/pivot_y = 0.5
+shader_parameter/time_offset = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5hd4l"]
 atlas = ExtResource("1_sbc3m")
@@ -166,8 +177,10 @@ offset_bottom = 96.0
 position = Vector2(-14.75, 0)
 
 [node name="animation" type="AnimatedSprite2D" parent="." unique_id=1152883998]
+material = SubResource("ShaderMaterial_va6c3")
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_j3blc")
 animation = &"summon"
 autoplay = "idle"
-frame_progress = 0.15363963
+frame = 6
+frame_progress = 0.8231457

@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://d15243782i0em"]
 
+[ext_resource type="AudioStream" uid="uid://cs76nlorqq2re" path="res://art/sound/click.wav" id="1_d5akn"]
 [ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="1_so66j"]
 [ext_resource type="AudioStream" uid="uid://cx5cjp1pr2oqj" path="res://art/sound/blob.mp3" id="1_tr1x6"]
 [ext_resource type="Texture2D" uid="uid://5v4sq37dqi8o" path="res://art/bg/IMG_6977.png" id="2_d5akn"]
 [ext_resource type="Script" uid="uid://d1ahccofte7rn" path="res://scripts/cam_sway.gd" id="3_wbtxt"]
 [ext_resource type="Texture2D" uid="uid://dha6nta2bxt54" path="res://art/bg/IMG_6975.png" id="4_x2fux"]
 [ext_resource type="Texture2D" uid="uid://bb7ll5i1qa6w0" path="res://art/bg/IMG_6976.png" id="5_s7g0b"]
+[ext_resource type="Shader" uid="uid://xiqvvj8dpvcu" path="res://shaders/let_me_cook.gdshader" id="5_tr1x6"]
 [ext_resource type="PackedScene" uid="uid://c6vj7t8ep4uhc" path="res://gameObject/magician.tscn" id="6_mmfjm"]
 [ext_resource type="PackedScene" uid="uid://dr1mq8ufymbhc" path="res://gameObject/blob type/big.tscn" id="7_k8ld0"]
 [ext_resource type="PackedScene" uid="uid://bkbwhawm0cdv2" path="res://gameObject/blob type/fire.tscn" id="8_mbb35"]
@@ -22,6 +24,44 @@
 [ext_resource type="PackedScene" uid="uid://bvo4thlicr6q6" path="res://gameObject/block.tscn" id="21_v0i6o"]
 [ext_resource type="PackedScene" uid="uid://bn8whmvrds1xu" path="res://UI/ui_1.tscn" id="22_bamb7"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k6a82"]
+shader = ExtResource("5_tr1x6")
+shader_parameter/sway_strength = 4.0
+shader_parameter/sway_speed = 1.6
+shader_parameter/phase_scale = 0.015
+shader_parameter/wind_bias = 0.25
+shader_parameter/stiffness = 1.6
+shader_parameter/pivot_y = 0.5
+shader_parameter/time_offset = 0.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d5akn"]
+frequency = 0.0247
+offset = Vector3(405.4, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tr1x6"]
+noise = SubResource("FastNoiseLite_d5akn")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x2fux"]
+shader = ExtResource("5_tr1x6")
+shader_parameter/sway_strength = 4.0
+shader_parameter/sway_speed = 1.6
+shader_parameter/phase_scale = 0.015
+shader_parameter/wind_bias = 0.25
+shader_parameter/stiffness = 1.6
+shader_parameter/pivot_y = 0.50000002375
+shader_parameter/time_offset = 1.31
+shader_parameter/noise = SubResource("NoiseTexture2D_tr1x6")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vwfin"]
+shader = ExtResource("5_tr1x6")
+shader_parameter/sway_strength = 3.3890001609775
+shader_parameter/sway_speed = 1.6
+shader_parameter/phase_scale = 0.015
+shader_parameter/wind_bias = 0.25
+shader_parameter/stiffness = 1.6
+shader_parameter/pivot_y = 0.5
+shader_parameter/time_offset = 2.5
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kq4oe"]
 distance = -119.83571
 
@@ -32,7 +72,7 @@ size = Vector2(29.11737, 37.33292)
 normal = Vector2(0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hdlqr"]
-size = Vector2(97.5651, 22.468706)
+size = Vector2(88.943474, 21.932941)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kq4oe"]
 size = Vector2(117, 451)
@@ -49,6 +89,10 @@ font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
 
 [node name="scene" type="Node2D" unique_id=1097035717]
 
+[node name="key_press" type="AudioStreamPlayer" parent="." unique_id=1720558905]
+stream = ExtResource("1_d5akn")
+volume_db = -10.048
+
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1960686319]
 stream = ExtResource("1_so66j")
 volume_db = -20.0
@@ -56,23 +100,28 @@ autoplay = true
 
 [node name="blob" type="AudioStreamPlayer" parent="." unique_id=1707155068]
 stream = ExtResource("1_tr1x6")
+volume_db = -4.09
 
 [node name="art" type="Node2D" parent="." unique_id=2034347029]
 position = Vector2(0, 18)
 
 [node name="bg" type="Sprite2D" parent="art" unique_id=1316790238]
+material = SubResource("ShaderMaterial_k6a82")
 position = Vector2(0, -97)
 texture = ExtResource("2_d5akn")
+offset = Vector2(-10, 0)
 script = ExtResource("3_wbtxt")
 
-[node name="Sprite2D" type="Sprite2D" parent="art" unique_id=2137831404]
+[node name="Sprite2D" type="Sprite2D" parent="art" unique_id=1205715787]
+material = SubResource("ShaderMaterial_x2fux")
 position = Vector2(-5, -97)
 texture = ExtResource("5_s7g0b")
+offset = Vector2(-10, -10)
 script = ExtResource("3_wbtxt")
 
 [node name="block" type="Node2D" parent="." unique_id=899583862]
-position = Vector2(-43, -301)
-rotation = 2.3405666
+position = Vector2(-313, 21.999985)
+rotation = 1.2939099
 
 [node name="AnimatableBody2D" parent="block" unique_id=506022899 instance=ExtResource("20_wa552")]
 position = Vector2(-265, 12)
@@ -109,7 +158,8 @@ position = Vector2(-265, -142)
 position = Vector2(-290, -212)
 
 [node name="bg2" type="Sprite2D" parent="." unique_id=1819905164]
-position = Vector2(0, -79)
+material = SubResource("ShaderMaterial_vwfin")
+position = Vector2(1, -79)
 texture = ExtResource("4_x2fux")
 
 [node name="magician" parent="." unique_id=1446377657 instance=ExtResource("6_mmfjm")]
@@ -173,7 +223,7 @@ position = Vector2(-81.000015, 300)
 rotation = -1.0907229
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2D6" unique_id=1541770656]
-position = Vector2(220.59436, -728.9457)
+position = Vector2(223.24074, -740.7679)
 rotation = 1.6014814
 scale = Vector2(2.76, 8.520001)
 shape = SubResource("RectangleShape2D_hdlqr")

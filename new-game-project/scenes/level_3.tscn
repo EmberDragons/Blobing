@@ -1,10 +1,12 @@
-[gd_scene format=3 uid="uid://4j0u4u0rytau"]
+[gd_scene format=3 uid="uid://caeme40hjakx7"]
 
 [ext_resource type="AudioStream" uid="uid://cx5cjp1pr2oqj" path="res://art/sound/blob.mp3" id="1_k5r18"]
 [ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="1_w5nkq"]
+[ext_resource type="AudioStream" uid="uid://cs76nlorqq2re" path="res://art/sound/click.wav" id="2_5kn0t"]
 [ext_resource type="Texture2D" uid="uid://5v4sq37dqi8o" path="res://art/bg/IMG_6977.png" id="2_w5nkq"]
 [ext_resource type="Script" uid="uid://d1ahccofte7rn" path="res://scripts/cam_sway.gd" id="3_bk4f1"]
 [ext_resource type="Texture2D" uid="uid://dha6nta2bxt54" path="res://art/bg/IMG_6975.png" id="4_wu3ic"]
+[ext_resource type="Shader" uid="uid://xiqvvj8dpvcu" path="res://shaders/let_me_cook.gdshader" id="5_bk4f1"]
 [ext_resource type="Texture2D" uid="uid://bb7ll5i1qa6w0" path="res://art/bg/IMG_6976.png" id="5_vv2vh"]
 [ext_resource type="PackedScene" uid="uid://c6vj7t8ep4uhc" path="res://gameObject/magician.tscn" id="6_5kn0t"]
 [ext_resource type="PackedScene" uid="uid://dr1mq8ufymbhc" path="res://gameObject/blob type/big.tscn" id="7_bjw4u"]
@@ -16,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dkh2s285bh32u" path="res://gameObject/player.tscn" id="13_50287"]
 [ext_resource type="PackedScene" uid="uid://cv6634q6hcp7e" path="res://gameObject/kill_zone.tscn" id="15_ciptj"]
 [ext_resource type="PackedScene" uid="uid://crw4rmtamfyyy" path="res://gameObject/win_zone.tscn" id="16_jnlnj"]
+[ext_resource type="Script" uid="uid://di33u3s5hur1n" path="res://scripts/cam_shake.gd" id="16_vv2vh"]
 [ext_resource type="PackedScene" uid="uid://clurwpaw7qc3t" path="res://gameObject/vines.tscn" id="17_nhai6"]
 [ext_resource type="Texture2D" uid="uid://gh1gmxmtkgt7" path="res://art/button.png" id="18_0vrl8"]
 [ext_resource type="FontFile" uid="uid://b0lct4a1cm3hn" path="res://fonts/MyCustomFont.ttf" id="19_1ke33"]
@@ -23,6 +26,34 @@
 [ext_resource type="PackedScene" uid="uid://cjaghwme6f6fd" path="res://gameObject/big_rock.tscn" id="21_be7ao"]
 [ext_resource type="PackedScene" uid="uid://bvo4thlicr6q6" path="res://gameObject/block.tscn" id="22_1x8o1"]
 [ext_resource type="PackedScene" uid="uid://bhe38ygph475q" path="res://UI/ui_3.tscn" id="22_k5r18"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5kn0t"]
+shader = ExtResource("5_bk4f1")
+shader_parameter/sway_strength = 3.3890001609775
+shader_parameter/sway_speed = 1.6
+shader_parameter/phase_scale = 0.015
+shader_parameter/wind_bias = 0.25
+shader_parameter/stiffness = 1.6
+shader_parameter/pivot_y = 0.5
+shader_parameter/time_offset = 2.5
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bk4f1"]
+frequency = 0.0247
+offset = Vector3(405.4, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wu3ic"]
+noise = SubResource("FastNoiseLite_bk4f1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vv2vh"]
+shader = ExtResource("5_bk4f1")
+shader_parameter/sway_strength = 4.0
+shader_parameter/sway_speed = 1.6
+shader_parameter/phase_scale = 0.015
+shader_parameter/wind_bias = 0.25
+shader_parameter/stiffness = 1.6
+shader_parameter/pivot_y = 0.50000002375
+shader_parameter/time_offset = 2.1
+shader_parameter/noise = SubResource("NoiseTexture2D_wu3ic")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kq4oe"]
 distance = -119.83571
@@ -34,10 +65,20 @@ size = Vector2(29.11737, 37.33292)
 normal = Vector2(0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hdlqr"]
-size = Vector2(97.5651, 22.468706)
+size = Vector2(92.82637, 21.41227)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kq4oe"]
 size = Vector2(117, 451)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wbtxt"]
+shader = ExtResource("5_bk4f1")
+shader_parameter/sway_strength = 2.5
+shader_parameter/sway_speed = 1.6
+shader_parameter/phase_scale = 0.015
+shader_parameter/wind_bias = 0.25
+shader_parameter/stiffness = 1.6
+shader_parameter/pivot_y = 0.5
+shader_parameter/time_offset = 0.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_kq4oe"]
 font = ExtResource("19_1ke33")
@@ -94,6 +135,10 @@ stream = ExtResource("1_w5nkq")
 volume_db = -20.0
 autoplay = true
 
+[node name="key_press" type="AudioStreamPlayer" parent="." unique_id=1573013594]
+stream = ExtResource("2_5kn0t")
+volume_db = -10.048
+
 [node name="blob" type="AudioStreamPlayer" parent="." unique_id=1707155068]
 stream = ExtResource("1_k5r18")
 
@@ -101,17 +146,17 @@ stream = ExtResource("1_k5r18")
 position = Vector2(0, 18)
 
 [node name="bg" type="Sprite2D" parent="art" unique_id=1316790238]
+material = SubResource("ShaderMaterial_5kn0t")
 position = Vector2(0, -97)
 texture = ExtResource("2_w5nkq")
+offset = Vector2(-10, 0)
 script = ExtResource("3_bk4f1")
 
-[node name="bg2" type="Sprite2D" parent="art" unique_id=1819905164]
-position = Vector2(0, -97)
-texture = ExtResource("4_wu3ic")
-
-[node name="Sprite2D" type="Sprite2D" parent="art" unique_id=2137831404]
+[node name="Sprite2D" type="Sprite2D" parent="art" unique_id=1276673598]
+material = SubResource("ShaderMaterial_vv2vh")
 position = Vector2(-5, -97)
 texture = ExtResource("5_vv2vh")
+offset = Vector2(-10, -10)
 script = ExtResource("3_bk4f1")
 
 [node name="magician" parent="." unique_id=1446377657 instance=ExtResource("6_5kn0t")]
@@ -122,6 +167,7 @@ blobs_prefab = [ExtResource("7_bjw4u"), ExtResource("8_1rxxv"), ExtResource("9_l
 position = Vector2(553, 0)
 
 [node name="cam" type="Camera2D" parent="." unique_id=2026114329]
+script = ExtResource("16_vv2vh")
 
 [node name="kill_zone" parent="." unique_id=1597284461 instance=ExtResource("15_ciptj")]
 visible = false
@@ -175,7 +221,7 @@ position = Vector2(-81.000015, 300)
 rotation = -1.0907229
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2D6" unique_id=1541770656]
-position = Vector2(220.59436, -728.9457)
+position = Vector2(225.29355, -735.34393)
 rotation = 1.6014814
 scale = Vector2(2.76, 8.520001)
 shape = SubResource("RectangleShape2D_hdlqr")
@@ -192,6 +238,11 @@ position = Vector2(50, -228)
 
 [node name="vines6" parent="." unique_id=280422080 instance=ExtResource("17_nhai6")]
 position = Vector2(52, -343)
+
+[node name="bg2" type="Sprite2D" parent="." unique_id=1819905164]
+material = SubResource("ShaderMaterial_wbtxt")
+position = Vector2(0, -79)
+texture = ExtResource("4_wu3ic")
 
 [node name="Control" type="Control" parent="." unique_id=1044547857]
 layout_mode = 3

@@ -3,6 +3,7 @@ extends Control
 @onready var countainer: HBoxContainer = $HBoxContainer
 @export var l_anim: Array[AnimationPlayer]
 @export var magician: RigidBody2D
+@onready var key_press: AudioStreamPlayer = $"../key_press"
 
 
 @export var t_press_col = Color.LIME_GREEN
@@ -53,6 +54,8 @@ func _process(delta: float) -> void:
 func _unhandled_input(event):
 	if event is InputEventKey:
 		if event.pressed and OS.get_keycode_string(event.keycode) in l:
+			key_press.pitch_scale = randf_range(0.8,1.2)
+			key_press.play()
 			for i in range(len(countainer.get_children())):
 				var l = countainer.get_child(i).get_child(-1)
 				if l.get_child(l_pos[i]).text == OS.get_keycode_string(event.keycode):

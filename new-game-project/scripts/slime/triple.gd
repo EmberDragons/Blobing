@@ -50,6 +50,7 @@ func spawn_philippe():
 func _unhandled_input(event):
 	if event is InputEventKey:
 		if event.is_action_pressed("activate"):
+			get_tree().current_scene.find_child("cam").apply_shake(0.3)
 			spawn_jean()
 			spawn_eude()
 			spawn_philippe()

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://0s0r1ot0oyhi"]
+
+[ext_resource type="AudioStream" uid="uid://bgecnh1nb4f28" path="res://art/sound/explosion.wav" id="1_rjtpn"]
+
+[node name="explosion" type="AudioStreamPlayer" unique_id=819321677]
+stream = ExtResource("1_rjtpn")
+volume_db = 1.0
+pitch_scale = 0.87

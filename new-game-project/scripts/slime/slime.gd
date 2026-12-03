@@ -41,6 +41,7 @@ func die():
 func _on_body_collided(body: Node) -> void:
 	#acceleration et rebonds
 	var sound = get_node(^"/root/scene/blob")
+	sound.pitch_scale = randf_range(0.8,1.2)
 	sound.play()
 	accelerate()
 	angular_velocity += (rotation_modif*randf_range(-1,1)*(linear_velocity.x+linear_velocity.y))

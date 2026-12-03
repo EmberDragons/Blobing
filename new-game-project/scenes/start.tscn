@@ -89,7 +89,7 @@ animations = [{
 [node name="Start" type="Node2D" unique_id=863303600 node_paths=PackedStringArray("l_obj")]
 script = ExtResource("2_0auqf")
 l_obj = [NodePath("bg"), NodePath("Img6976"), NodePath("Img6975"), NodePath("tentacles")]
-l_str = Array[int]([15, 25, 25, 20])
+l_str = Array[int]([10, 25, 25, 20])
 
 [node name="bg" type="Sprite2D" parent="." unique_id=1566264554]
 position = Vector2(960, 600)
@@ -173,11 +173,11 @@ flip_v = true
 position = Vector2(945, -20)
 amount = 20
 texture = ExtResource("8_8itgj")
-lifetime = 2.0
+lifetime = 3.5
 randomness = 0.03
 emission_shape = 3
 emission_rect_extents = Vector2(1000, 16.755)
-gravity = Vector2(0, 600.89)
+gravity = Vector2(0, 200)
 orbit_velocity_min = -0.1
 orbit_velocity_max = 0.1
 scale_amount_max = 2.0

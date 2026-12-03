@@ -2,6 +2,7 @@ class_name fire
 
 extends RigidBody2D
 const EXPLOSION = preload("uid://g6hkghgckxom")
+const EXPLOSION_SOUND = preload("uid://0s0r1ot0oyhi")
 
 @export var max_velocity : float = 1000
 @export var rotation_modif : float = 0.01
@@ -47,6 +48,11 @@ func _unhandled_input(event):
 			explode()
 
 func explode():
+	var exp = EXPLOSION_SOUND.instantiate()
+	get_tree().current_scene.add_child(exp)
+	get_tree().current_scene.find_child("cam").apply_shake(1)
+	exp.pitch_scale = randf_range(0.9, 1.1)
+	exp.play()
 	is_on_fire = true
 	visible = false
 	spawn_explosion()
@@ -55,6 +61,7 @@ func die():
 	queue_free()
 
 func spawn_explosion():
+	
 	var b = EXPLOSION.instantiate()
 	b.global_position = global_position
 	get_tree().current_scene.add_child(b)
