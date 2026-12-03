@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://drfk732ebjx30"]
+
+[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="1_u7ckc"]
+[ext_resource type="AudioStream" uid="uid://cx5cjp1pr2oqj" path="res://art/sound/blob.mp3" id="2_rg5ri"]
+[ext_resource type="Texture2D" uid="uid://5v4sq37dqi8o" path="res://art/bg/IMG_6977.png" id="3_lp0k0"]
+[ext_resource type="Script" uid="uid://d1ahccofte7rn" path="res://scripts/cam_sway.gd" id="4_ifqri"]
+[ext_resource type="Texture2D" uid="uid://dha6nta2bxt54" path="res://art/bg/IMG_6975.png" id="5_hxced"]
+[ext_resource type="Texture2D" uid="uid://bgl2ovjtg5y54" path="res://art/bg/IMG_6981.png" id="6_675ay"]
+[ext_resource type="PackedScene" uid="uid://c6vj7t8ep4uhc" path="res://gameObject/magician.tscn" id="7_11qgq"]
+[ext_resource type="PackedScene" uid="uid://dr1mq8ufymbhc" path="res://gameObject/blob type/big.tscn" id="8_hgnpj"]
+[ext_resource type="PackedScene" uid="uid://bkbwhawm0cdv2" path="res://gameObject/blob type/fire.tscn" id="9_5g1ve"]
+[ext_resource type="PackedScene" uid="uid://d4m0y0t8te6l4" path="res://gameObject/blob type/fluffy.tscn" id="10_oiyts"]
+[ext_resource type="PackedScene" uid="uid://bp4t7li86usdm" path="res://gameObject/blob type/gravity.tscn" id="11_eopq1"]
+[ext_resource type="PackedScene" uid="uid://np0npwj27ru4" path="res://gameObject/blob type/normal.tscn" id="12_sn22s"]
+[ext_resource type="PackedScene" uid="uid://dolv2l0bo0731" path="res://gameObject/blob type/triple.tscn" id="13_xcitd"]
+[ext_resource type="PackedScene" uid="uid://dkh2s285bh32u" path="res://gameObject/player.tscn" id="14_okyxo"]
+[ext_resource type="PackedScene" uid="uid://cv6634q6hcp7e" path="res://gameObject/kill_zone.tscn" id="15_qjmhf"]
+[ext_resource type="PackedScene" uid="uid://crw4rmtamfyyy" path="res://gameObject/win_zone.tscn" id="16_xs4lr"]
+[ext_resource type="PackedScene" uid="uid://clurwpaw7qc3t" path="res://gameObject/vines.tscn" id="17_opuds"]
+[ext_resource type="Texture2D" uid="uid://gh1gmxmtkgt7" path="res://art/button.png" id="18_4csui"]
+[ext_resource type="FontFile" uid="uid://b0lct4a1cm3hn" path="res://fonts/MyCustomFont.ttf" id="19_y83ap"]
+[ext_resource type="PackedScene" uid="uid://b1topn0kwm2xo" path="res://UI/ui_4.tscn" id="22_kqmrt"]
+[ext_resource type="PackedScene" uid="uid://bvo4thlicr6q6" path="res://gameObject/block.tscn" id="22_vj84f"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kq4oe"]
+distance = -119.83571
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a8y0u"]
+normal = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfe4j"]
+size = Vector2(29.11737, 37.33292)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdlqr"]
+size = Vector2(87.81639, 21.235405)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kq4oe"]
+size = Vector2(117, 451)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7odnd"]
+size = Vector2(126, 221)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kq4oe"]
+font = ExtResource("19_y83ap")
+font_size = 32
+font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lfe4j"]
+font = ExtResource("19_y83ap")
+font_size = 14
+font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+
+[node name="scene" type="Node2D" unique_id=1097035717]
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1960686319]
+stream = ExtResource("1_u7ckc")
+volume_db = -20.0
+autoplay = true
+
+[node name="blob" type="AudioStreamPlayer" parent="." unique_id=1707155068]
+stream = ExtResource("2_rg5ri")
+
+[node name="art" type="Node2D" parent="." unique_id=2034347029]
+position = Vector2(0, 18)
+
+[node name="bg" type="Sprite2D" parent="art" unique_id=1316790238]
+position = Vector2(0, -97)
+texture = ExtResource("3_lp0k0")
+script = ExtResource("4_ifqri")
+
+[node name="bg2" type="Sprite2D" parent="art" unique_id=1819905164]
+position = Vector2(0, -97)
+texture = ExtResource("5_hxced")
+
+[node name="Sprite2D" type="Sprite2D" parent="art" unique_id=2137831404]
+position = Vector2(-5, -97)
+texture = ExtResource("6_675ay")
+script = ExtResource("4_ifqri")
+
+[node name="magician" parent="." unique_id=1446377657 instance=ExtResource("7_11qgq")]
+position = Vector2(-276, 320)
+blobs_prefab = [ExtResource("8_hgnpj"), ExtResource("9_5g1ve"), ExtResource("10_oiyts"), ExtResource("11_eopq1"), ExtResource("12_sn22s"), ExtResource("13_xcitd")]
+
+[node name="player" parent="." unique_id=1650298364 instance=ExtResource("14_okyxo")]
+position = Vector2(553, 0)
+
+[node name="cam" type="Camera2D" parent="." unique_id=2026114329]
+
+[node name="kill_zone" parent="." unique_id=1597284461 instance=ExtResource("15_qjmhf")]
+visible = false
+position = Vector2(1093, -78)
+scale = Vector2(2.76, 8.519999)
+
+[node name="win_zone" parent="." unique_id=824333999 instance=ExtResource("16_xs4lr")]
+visible = false
+position = Vector2(-873, -288.99997)
+scale = Vector2(2.372068, 4.636084)
+
+[node name="collisions" type="Node" parent="." unique_id=871852606]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="collisions" unique_id=331621359]
+position = Vector2(0, 18)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2D" unique_id=163506090]
+position = Vector2(0, -613)
+scale = Vector2(2.76, 8.519999)
+shape = SubResource("WorldBoundaryShape2D_kq4oe")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="collisions" unique_id=1841317263]
+position = Vector2(-203, 11)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2D4" unique_id=756369535]
+position = Vector2(0, -613)
+scale = Vector2(2.76, 8.519999)
+shape = SubResource("WorldBoundaryShape2D_a8y0u")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="collisions" unique_id=26707539]
+position = Vector2(-150.00002, 53.000004)
+rotation = -1.0907229
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2D5" unique_id=198050400]
+position = Vector2(-310.89557, -410.85767)
+rotation = 1.452114
+scale = Vector2(2.76, 8.519999)
+shape = SubResource("RectangleShape2D_lfe4j")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="collisions" unique_id=1345733326]
+position = Vector2(-81.000015, 300)
+rotation = -1.0907229
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2D6" unique_id=1541770656]
+position = Vector2(456.4503, -920.16785)
+rotation = 2.5900686
+scale = Vector2(2.7599995, 8.520001)
+shape = SubResource("RectangleShape2D_hdlqr")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="collisions" unique_id=658535363]
+position = Vector2(-756, 164)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2D3" unique_id=972281309]
+position = Vector2(38, 248)
+shape = SubResource("RectangleShape2D_kq4oe")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="collisions" unique_id=2142241725]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2D2" unique_id=1251460374]
+position = Vector2(-661, -126.5)
+shape = SubResource("RectangleShape2D_7odnd")
+
+[node name="Control" type="Control" parent="." unique_id=1044547857]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 953.0
+offset_top = -590.0
+offset_right = 953.0
+offset_bottom = -590.0
+grow_horizontal = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=827218413]
+position = Vector2(-214, -56)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_4csui")
+
+[node name="Label" type="Label" parent="Control" unique_id=805498421]
+layout_mode = 0
+offset_left = -264.0
+offset_top = 17.0
+offset_right = -154.0
+offset_bottom = 61.0
+text = "SPACE"
+label_settings = SubResource("LabelSettings_kq4oe")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Control" unique_id=298988809]
+position = Vector2(-311, 48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("18_4csui")
+
+[node name="Label2" type="Label" parent="Control" unique_id=982642063]
+layout_mode = 0
+offset_left = -347.0
+offset_top = 86.0
+offset_right = -237.0
+offset_bottom = 130.0
+text = "ARROW UP"
+label_settings = SubResource("LabelSettings_lfe4j")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Control" unique_id=1193930951]
+position = Vector2(-127, 48)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("18_4csui")
+
+[node name="Label3" type="Label" parent="Control" unique_id=460098104]
+layout_mode = 0
+offset_left = -172.0
+offset_top = 86.0
+offset_right = -62.0
+offset_bottom = 130.0
+text = "ARROW DOWN"
+label_settings = SubResource("LabelSettings_lfe4j")
+
+[node name="AnimatableBody2D" parent="." unique_id=1968190808 instance=ExtResource("22_vj84f")]
+position = Vector2(-580, -77)
+rotation = 1.3229595
+
+[node name="AnimatableBody2D2" parent="." unique_id=1240299342 instance=ExtResource("22_vj84f")]
+position = Vector2(-495, -492)
+rotation = 1.5114552
+
+[node name="AnimatableBody2D3" parent="." unique_id=379871136 instance=ExtResource("22_vj84f")]
+position = Vector2(-375, -477.99997)
+rotation = 2.0786872
+
+[node name="AnimatableBody2D4" parent="." unique_id=1404331916 instance=ExtResource("22_vj84f")]
+position = Vector2(-241, 100)
+rotation = 1.3229595
+
+[node name="AnimatableBody2D5" parent="." unique_id=640610919 instance=ExtResource("22_vj84f")]
+position = Vector2(212.00002, -45)
+rotation = 1.6057029
+
+[node name="AnimatableBody2D7" parent="." unique_id=690195185 instance=ExtResource("22_vj84f")]
+position = Vector2(-60, -125)
+rotation = 2.0053833
+
+[node name="AnimatableBody2D9" parent="." unique_id=744179789 instance=ExtResource("22_vj84f")]
+position = Vector2(80, -67)
+rotation = 1.9111356
+
+[node name="AnimatableBody2D10" parent="." unique_id=250106269 instance=ExtResource("22_vj84f")]
+position = Vector2(-481, 6)
+rotation = 2.3823745
+
+[node name="AnimatableBody2D11" parent="." unique_id=1794188456 instance=ExtResource("22_vj84f")]
+position = Vector2(-366.00003, 87.999985)
+rotation = 1.9477874
+
+[node name="AnimatableBody2D8" parent="." unique_id=60871738 instance=ExtResource("22_vj84f")]
+position = Vector2(248.99995, -402.99997)
+rotation = 3.2114058
+
+[node name="vines2" parent="." unique_id=1330272939 instance=ExtResource("17_opuds")]
+position = Vector2(241, -260)
+
+[node name="vines3" parent="." unique_id=1367179964 instance=ExtResource("17_opuds")]
+position = Vector2(242, -149)
+
+[node name="UI_4" parent="." unique_id=829153540 node_paths=PackedStringArray("magician") instance=ExtResource("22_kqmrt")]
+offset_left = -1.0
+offset_top = 34.0
+offset_right = 39.0
+offset_bottom = 74.0
+scale = Vector2(1.175, 1.175)
+magician = NodePath("../magician")
