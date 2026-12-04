@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://d3b8eq11b4uij" path="res://scripts/paralax_effect.gd" id="2_0auqf"]
 [ext_resource type="Texture2D" uid="uid://dv8doutxeycr1" path="res://art/start-button.png" id="2_u80x2"]
 [ext_resource type="Script" uid="uid://bd8chsonap17s" path="res://scripts/obj/start-button.gd" id="3_bodal"]
-[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="4_kdmts"]
 [ext_resource type="Texture2D" uid="uid://7gmgkkfyi2l5" path="res://art/folliage/E4E146A2-9E05-4044-AD7D-7830EE25A690.png" id="6_4ge6i"]
 [ext_resource type="Texture2D" uid="uid://dha6nta2bxt54" path="res://art/bg/IMG_6975.png" id="6_y16t7"]
 [ext_resource type="Texture2D" uid="uid://b8eq3jutry0j6" path="res://art/slimes/trails/fluff.png" id="8_8itgj"]
@@ -111,11 +110,6 @@ position = Vector2(10, 19)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="buttonSprite" unique_id=1108842215]
 libraries/ = SubResource("AnimationLibrary_m8nf6")
 autoplay = &"float"
-
-[node name="music" type="AudioStreamPlayer" parent="." unique_id=1876357291]
-stream = ExtResource("4_kdmts")
-volume_db = -20.0
-autoplay = true
 
 [node name="tentacles" type="Node2D" parent="." unique_id=1690605118]
 

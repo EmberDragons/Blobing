@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://dl7f13to7bkq7" path="res://art/slimes/fluffy.png" id="9_62qrr"]
 [ext_resource type="Texture2D" uid="uid://lg4ihcxi1qby" path="res://art/slimes/gravity.png" id="10_goktw"]
 [ext_resource type="Texture2D" uid="uid://di4a5bjca1j00" path="res://art/slimes/fire.png" id="11_cwtmm"]
-[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="12_ya04u"]
 
 [node name="Tuto1" type="Node2D" unique_id=391505900]
 position = Vector2(1369, 114)
@@ -130,8 +129,3 @@ theme_override_font_sizes/font_size = 32
 text = "PRESS SPACE TO CONTINUE
 PRESS S TO SKIP THE TUTO"
 horizontal_alignment = 1
-
-[node name="music" type="AudioStreamPlayer" parent="." unique_id=1497916762]
-stream = ExtResource("12_ya04u")
-volume_db = -20.0
-autoplay = true

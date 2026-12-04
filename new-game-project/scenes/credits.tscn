@@ -11,5 +11,5 @@ texture = ExtResource("1_0bpdh")
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=2141163338]
 stream = ExtResource("2_2ckv8")
-volume_db = -20.0
+volume_db = -32.854
 autoplay = true

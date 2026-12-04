@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://caeme40hjakx7"]
 
 [ext_resource type="AudioStream" uid="uid://cx5cjp1pr2oqj" path="res://art/sound/blob.mp3" id="1_k5r18"]
-[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="1_w5nkq"]
 [ext_resource type="AudioStream" uid="uid://cs76nlorqq2re" path="res://art/sound/click.wav" id="2_5kn0t"]
 [ext_resource type="Texture2D" uid="uid://5v4sq37dqi8o" path="res://art/bg/IMG_6977.png" id="2_w5nkq"]
 [ext_resource type="Script" uid="uid://d1ahccofte7rn" path="res://scripts/cam_sway.gd" id="3_bk4f1"]
@@ -129,11 +128,6 @@ _data = {
 }
 
 [node name="scene" type="Node2D" unique_id=1097035717]
-
-[node name="music" type="AudioStreamPlayer" parent="." unique_id=1960686319]
-stream = ExtResource("1_w5nkq")
-volume_db = -20.0
-autoplay = true
 
 [node name="key_press" type="AudioStreamPlayer" parent="." unique_id=1573013594]
 stream = ExtResource("2_5kn0t")

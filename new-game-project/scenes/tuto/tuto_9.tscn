@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://di4a5bjca1j00" path="res://art/slimes/fire.png" id="12_txhdp"]
 [ext_resource type="Texture2D" uid="uid://dujksqdbwspx3" path="res://art/ui/special-icon.png" id="13_8rpuq"]
 [ext_resource type="PackedScene" uid="uid://dkh2s285bh32u" path="res://gameObject/player.tscn" id="14_eqddr"]
-[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="15_s0pp6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eqddr"]
 size = Vector2(325, 51)
@@ -189,8 +188,3 @@ shape = SubResource("RectangleShape2D_eqddr")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1691293176]
 position = Vector2(135, 934)
 shape = SubResource("RectangleShape2D_eqddr")
-
-[node name="music" type="AudioStreamPlayer" parent="." unique_id=1394928330]
-stream = ExtResource("15_s0pp6")
-volume_db = -20.0
-autoplay = true

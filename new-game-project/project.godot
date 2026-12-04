@@ -18,6 +18,7 @@ config/icon="uid://cofp81g2c36ao"
 [autoload]
 
 Score="*uid://bc2i1d7e22wv2"
+Music="*uid://8xl8vfjvr243"
 
 [display]
 

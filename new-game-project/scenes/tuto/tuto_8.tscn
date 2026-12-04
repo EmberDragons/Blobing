@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://dujksqdbwspx3" path="res://art/ui/special-icon.png" id="13_vshfv"]
 [ext_resource type="PackedScene" uid="uid://g6hkghgckxom" path="res://gameObject/explosion.tscn" id="14_bbl16"]
 [ext_resource type="PackedScene" uid="uid://dkh2s285bh32u" path="res://gameObject/player.tscn" id="15_o03l0"]
-[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="16_mifsg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7odnd"]
 size = Vector2(325, 51)
@@ -163,8 +162,3 @@ horizontal_alignment = 1
 [node name="explode" parent="." unique_id=42527303 instance=ExtResource("14_bbl16")]
 position = Vector2(145, 1016)
 scale = Vector2(64, 64)
-
-[node name="music" type="AudioStreamPlayer" parent="." unique_id=1697663659]
-stream = ExtResource("16_mifsg")
-volume_db = -20.0
-autoplay = true

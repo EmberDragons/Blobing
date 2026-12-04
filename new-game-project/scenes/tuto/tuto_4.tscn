@@ -8,7 +8,6 @@
 [ext_resource type="FontFile" uid="uid://b0lct4a1cm3hn" path="res://fonts/MyCustomFont.ttf" id="5_q7vnq"]
 [ext_resource type="PackedScene" uid="uid://c6vj7t8ep4uhc" path="res://gameObject/magician.tscn" id="6_2rf2h"]
 [ext_resource type="Texture2D" uid="uid://cool61jyfr20q" path="res://art/ui/uis.png" id="7_o0gvf"]
-[ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="8_7km4b"]
 
 [node name="Tuto1" type="Node2D" unique_id=391505900]
 position = Vector2(1369, 114)
@@ -106,8 +105,3 @@ theme_override_font_sizes/font_size = 32
 text = "PRESS SPACE TO CONTINUE
 PRESS S TO SKIP THE TUTO"
 horizontal_alignment = 1
-
-[node name="music" type="AudioStreamPlayer" parent="." unique_id=2117099836]
-stream = ExtResource("8_7km4b")
-volume_db = -20.0
-autoplay = true
