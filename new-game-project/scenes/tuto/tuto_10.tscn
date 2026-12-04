@@ -55,9 +55,24 @@ rotation = 0.002605988
 theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
 theme_override_fonts/font = ExtResource("6_7oe2a")
 theme_override_font_sizes/font_size = 48
-text = "YOUR SCORE IS THE NUMBER OF BLOBS YOU SUMMON, KEEP IT AS LOW AS YOU CAN"
+text = "YOUR SCORE IS THE NUMBER OF BLOBS YOU SUMMON  KEEP IT AS LOW AS YOU CAN"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Label" unique_id=1151549485]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.296
+anchor_top = -0.517
+anchor_right = 0.296
+anchor_bottom = -0.517
+offset_left = 635.96906
+offset_top = 55.834404
+offset_right = 686.96906
+offset_bottom = 122.834404
+theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
+theme_override_font_sizes/font_size = 48
+text = ","
 
 [node name="magician" parent="." unique_id=1446377657 instance=ExtResource("7_seqnh")]
 position = Vector2(-788, 799)

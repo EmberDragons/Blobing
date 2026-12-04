@@ -56,7 +56,7 @@ rotation = 0.002605988
 theme_override_colors/font_color = Color(0.85882354, 0.49019608, 0.5254902, 1)
 theme_override_fonts/font = ExtResource("6_8k48a")
 theme_override_font_sizes/font_size = 48
-text = "YOU CAN CONTROL THE PADDLE ON THE RIGHT, WITH ARROW UP AND ARROW DOWN"
+text = "YOU CAN CONTROL THE PADDLE ON THE RIGHT WITH ARROW UP AND ARROW DOWN"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
