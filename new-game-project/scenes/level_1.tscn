@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://crw4rmtamfyyy" path="res://gameObject/win_zone.tscn" id="15_q0ron"]
 [ext_resource type="Texture2D" uid="uid://gh1gmxmtkgt7" path="res://art/button.png" id="17_v8pws"]
 [ext_resource type="FontFile" uid="uid://b0lct4a1cm3hn" path="res://fonts/MyCustomFont.ttf" id="18_rscm6"]
+[ext_resource type="Script" uid="uid://di33u3s5hur1n" path="res://scripts/cam_shake.gd" id="19_wbtxt"]
 [ext_resource type="PackedScene" uid="uid://cjaghwme6f6fd" path="res://gameObject/big_rock.tscn" id="20_wa552"]
 [ext_resource type="PackedScene" uid="uid://bvo4thlicr6q6" path="res://gameObject/block.tscn" id="21_v0i6o"]
 [ext_resource type="PackedScene" uid="uid://bn8whmvrds1xu" path="res://UI/ui_1.tscn" id="22_bamb7"]
@@ -170,6 +171,7 @@ blobs_prefab = [ExtResource("7_k8ld0"), ExtResource("8_mbb35"), ExtResource("9_i
 position = Vector2(553, 0)
 
 [node name="cam" type="Camera2D" parent="." unique_id=2026114329]
+script = ExtResource("19_wbtxt")
 
 [node name="kill_zone" parent="." unique_id=1597284461 instance=ExtResource("14_1aans")]
 visible = false

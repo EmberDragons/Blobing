@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bsbtpp84pdo2k" path="res://UI/ui_2.tscn" id="14_7egwj"]
 [ext_resource type="PackedScene" uid="uid://cv6634q6hcp7e" path="res://gameObject/kill_zone.tscn" id="15_nquw4"]
 [ext_resource type="PackedScene" uid="uid://crw4rmtamfyyy" path="res://gameObject/win_zone.tscn" id="16_3buw8"]
+[ext_resource type="Script" uid="uid://di33u3s5hur1n" path="res://scripts/cam_shake.gd" id="16_vhnap"]
 [ext_resource type="PackedScene" uid="uid://clurwpaw7qc3t" path="res://gameObject/vines.tscn" id="17_vwjju"]
 [ext_resource type="Texture2D" uid="uid://gh1gmxmtkgt7" path="res://art/button.png" id="18_rur20"]
 [ext_resource type="FontFile" uid="uid://b0lct4a1cm3hn" path="res://fonts/MyCustomFont.ttf" id="19_srjk8"]
@@ -135,6 +136,7 @@ blobs_prefab = [ExtResource("7_63d2t"), ExtResource("8_va6c3"), ExtResource("9_p
 position = Vector2(553, 0)
 
 [node name="cam" type="Camera2D" parent="." unique_id=2026114329]
+script = ExtResource("16_vhnap")
 
 [node name="UI" parent="." unique_id=1098849353 node_paths=PackedStringArray("magician") instance=ExtResource("14_7egwj")]
 offset_left = -1.0

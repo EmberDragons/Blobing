@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://drfk732ebjx30"]
 
 [ext_resource type="AudioStream" uid="uid://d1uvjwmvq7rwm" path="res://art/sound/magic-blobing-main-loop.mp3" id="1_u7ckc"]
+[ext_resource type="AudioStream" uid="uid://cs76nlorqq2re" path="res://art/sound/click.wav" id="2_kqmrt"]
 [ext_resource type="AudioStream" uid="uid://cx5cjp1pr2oqj" path="res://art/sound/blob.mp3" id="2_rg5ri"]
 [ext_resource type="Texture2D" uid="uid://5v4sq37dqi8o" path="res://art/bg/IMG_6977.png" id="3_lp0k0"]
 [ext_resource type="Script" uid="uid://d1ahccofte7rn" path="res://scripts/cam_sway.gd" id="4_ifqri"]
@@ -15,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dolv2l0bo0731" path="res://gameObject/blob type/triple.tscn" id="13_xcitd"]
 [ext_resource type="PackedScene" uid="uid://dkh2s285bh32u" path="res://gameObject/player.tscn" id="14_okyxo"]
 [ext_resource type="PackedScene" uid="uid://cv6634q6hcp7e" path="res://gameObject/kill_zone.tscn" id="15_qjmhf"]
+[ext_resource type="Script" uid="uid://di33u3s5hur1n" path="res://scripts/cam_shake.gd" id="16_u7ckc"]
 [ext_resource type="PackedScene" uid="uid://crw4rmtamfyyy" path="res://gameObject/win_zone.tscn" id="16_xs4lr"]
 [ext_resource type="PackedScene" uid="uid://clurwpaw7qc3t" path="res://gameObject/vines.tscn" id="17_opuds"]
 [ext_resource type="Texture2D" uid="uid://gh1gmxmtkgt7" path="res://art/button.png" id="18_4csui"]
@@ -57,6 +59,10 @@ stream = ExtResource("1_u7ckc")
 volume_db = -20.0
 autoplay = true
 
+[node name="key_press" type="AudioStreamPlayer" parent="." unique_id=702114919]
+stream = ExtResource("2_kqmrt")
+volume_db = -10.048
+
 [node name="blob" type="AudioStreamPlayer" parent="." unique_id=1707155068]
 stream = ExtResource("2_rg5ri")
 
@@ -85,6 +91,7 @@ blobs_prefab = [ExtResource("8_hgnpj"), ExtResource("9_5g1ve"), ExtResource("10_
 position = Vector2(553, 0)
 
 [node name="cam" type="Camera2D" parent="." unique_id=2026114329]
+script = ExtResource("16_u7ckc")
 
 [node name="kill_zone" parent="." unique_id=1597284461 instance=ExtResource("15_qjmhf")]
 visible = false
